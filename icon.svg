@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ÉquiSavoir">
+  <rect width="512" height="512" fill="#07140D"/>
+  <circle cx="256" cy="256" r="156" fill="#0e2016"/>
+  <!-- fer à cheval (ouverture vers le bas), neutre : aucun logo de marque -->
+  <path d="M188 352 A108 108 0 1 1 324 352" fill="none" stroke="#1FA85C"
+        stroke-width="30" stroke-linecap="round"/>
+  <g fill="#34C98D">
+    <circle cx="176" cy="300" r="9"/><circle cx="159" cy="250" r="9"/><circle cx="168" cy="202" r="9"/>
+    <circle cx="336" cy="300" r="9"/><circle cx="353" cy="250" r="9"/><circle cx="344" cy="202" r="9"/>
+  </g>
+  <!-- étoile du savoir -->
+  <path d="M256 196 l16 33 36 5 -26 26 6 36 -32 -17 -32 17 6 -36 -26 -26 36 -5 z" fill="#F4B740"/>
+</svg>

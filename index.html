@@ -6,6 +6,12 @@
 <title>ÉquiSavoir — préparez vos Galops® 1 à 7, sans pression</title>
 <meta name="description" content="ÉquiSavoir : l'application qui prépare aux Galops® 1 à 7 de la FFE. 1490 questions, 42 leçons illustrées, 133 fiches gestes, préparation à l'oral. Fonctionne hors-ligne, données privées. Outil indépendant, non affilié à la FFE.">
 <meta name="theme-color" content="#07140D">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ÉquiSavoir">
 <style>
   :root{
     --bg:#07140D; --bg2:#050D08; --surface:#0e2016; --surface2:#123524; --line:#1f3a2b;
@@ -238,6 +244,14 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+<script>
+  /* PWA — enregistrement du service worker (M-ESV-R8, CC-15 S179) */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('./sw.js').catch(function () {});
+    });
+  }
 </script>
 </body>
 </html>

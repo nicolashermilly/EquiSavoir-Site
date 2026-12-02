@@ -1,0 +1,18 @@
+{
+  "name": "ÉquiSavoir — préparez vos Galops 1 à 7",
+  "short_name": "ÉquiSavoir",
+  "description": "Préparez vos Galops 1 à 7, sans pression. 100 % hors-ligne, données privées.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "id": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07140D",
+  "theme_color": "#07140D",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}
