@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ÉquiSavoir — Grille de relecture (Galops 1 à 7)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F172A;--card:#1A2338;--raise:#222C44;--code:#0B1120;--line:#2B3650;--text:#E7ECF5;--dim:#9FB0CC;--faint:#6B7A99;
+ --violet2:#818CF8;--cyan:#06B6D4;--cyan2:#67E8F9;--grad:linear-gradient(135deg,#4F46E5,#06B6D4);
+ --green:#2DD4A7;--amber:#F6C454;--red:#F2698E;--sans:'Inter',sans-serif;--disp:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(60em 28em at 12% -10%,rgba(79,70,229,.18),transparent 70%),radial-gradient(52em 24em at 94% -4%,rgba(6,182,212,.12),transparent 70%),var(--navy);
+ color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;padding:0 0 90px}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+header{border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin:22px auto 16px;background:linear-gradient(135deg,rgba(30,41,59,.72),rgba(15,23,42,.5));box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan2)}
+h1{font-family:var(--disp);font-size:22px;margin:8px 0 6px;font-weight:700}
+h1 .accent{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--dim);font-size:13.5px;max-width:80ch}
+.idrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.idrow label{font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+input[type=text],textarea,select{background:var(--code);border:1px solid var(--line);border-radius:8px;color:var(--text);font-family:var(--sans);font-size:13.5px;padding:7px 10px}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--cyan)}
+textarea{width:100%;resize:vertical;min-height:52px;line-height:1.45}
+h2{font-family:var(--disp);font-size:16px;font-weight:600;margin:24px 0 4px}
+.hint{color:var(--faint);font-size:12.5px;margin-bottom:10px}
+.gal{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;background:var(--card)}
+.gal .gh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gal .gn{font-family:var(--disp);font-weight:600;font-size:14px;min-width:84px}
+.opts{display:flex;gap:6px;flex-wrap:wrap}
+.opt{font-family:var(--mono);font-size:11.5px;border:1px solid var(--line);border-radius:999px;padding:4px 11px;cursor:pointer;color:var(--dim);user-select:none}
+.opt:hover{border-color:var(--cyan2)}
+.opt input{display:none}
+.opt.v1.sel{color:var(--green);border-color:var(--green);background:rgba(45,212,167,.12)}
+.opt.v2.sel{color:var(--amber);border-color:var(--amber);background:rgba(246,196,84,.12)}
+.opt.v3.sel{color:var(--red);border-color:var(--red);background:rgba(242,105,142,.12)}
+.gal .note{margin-top:8px;width:100%}
+.rem{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:9px 0;background:var(--card);position:relative}
+.rem .top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rem select{min-width:130px}
+.crit{display:flex;gap:6px}
+.crit .opt.c1.sel{color:var(--red);border-color:var(--red);background:rgba(242,105,142,.12)}
+.crit .opt.c2.sel{color:var(--amber);border-color:var(--amber);background:rgba(246,196,84,.12)}
+.crit .opt.c3.sel{color:var(--green);border-color:var(--green);background:rgba(45,212,167,.12)}
+.rem .ou{flex:1;min-width:160px}
+.rem textarea{margin-top:8px}
+.rem .del{position:absolute;top:10px;right:12px;background:none;border:none;color:var(--faint);font-size:17px;cursor:pointer;line-height:1}
+.rem .del:hover{color:var(--red)}
+button.act{font-family:var(--mono);font-size:13px;border-radius:9px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:var(--raise);color:var(--text)}
+button.act:hover{border-color:var(--cyan);color:var(--cyan2)}
+.gen{background:var(--grad);border:none;color:#fff;font-weight:600}
+.bar2{position:sticky;bottom:0;background:linear-gradient(0deg,var(--navy) 70%,transparent);padding:14px 0 10px;margin-top:20px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.recap{margin-top:14px}
+#recap{width:100%;min-height:220px;font-family:var(--mono);font-size:12.5px;background:var(--code);white-space:pre}
+.ok{color:var(--green);font-family:var(--mono);font-size:12px}
+.foot{font-family:var(--mono);font-size:11px;color:var(--faint);text-align:center;margin-top:20px}
+</style></head><body><div class="wrap">
+<header>
+ <div class="k">ÉquiSavoir · relecture pédagogique · Galops 1 à 7</div>
+ <h1>Grille de <span class="accent">relecture</span> — à remplir puis « Générer le récap »</h1>
+ <div class="sub">Merci de ta relecture&nbsp;! L'objectif : valider que les contenus des Galops 1 à 7 sont <b>justes</b> (technique + pédagogie), <b>sans danger</b>, et de <b>niveau adapté</b>. Pas besoin d'être exhaustive — surtout les points <b>rouges</b>. En bas : un bouton qui génère un récap à me renvoyer en copier‑coller (ton travail est sauvegardé automatiquement dans ce navigateur).</div>
+ <div class="idrow">
+   <label>Relectrice / relecteur<input type="text" id="nom" value="Ludivine"></label>
+   <label>Date<input type="text" id="date"></label>
+ </div>
+</header>
+
+<h2>1 · Verdict rapide par Galop</h2>
+<div class="hint">Un clic par Galop. Ajoute une note courte si besoin (ce qui coince en une ligne).</div>
+<div id="galops"></div>
+
+<h2>2 · Remarques détaillées</h2>
+<div class="hint">Une remarque = où + criticité + la correction. Ajoute autant de lignes que nécessaire.</div>
+<div id="remarks"></div>
+<button class="act" onclick="addRemark()">+ Ajouter une remarque</button>
+
+<h2>3 · Transversal (sur l'ensemble)</h2>
+<div class="hint">Vue d'ensemble, hors Galop précis.</div>
+<div id="transv"></div>
+
+<div class="bar2">
+  <button class="act gen" onclick="generate()">Générer le récap</button>
+  <button class="act" onclick="downloadRecap()">⬇ Télécharger</button>
+  <button class="act" onclick="emailRecap()">✉ Envoyer à Nicolas</button>
+  <button class="act" onclick="copyRecap()">Copier</button>
+  <span class="ok" id="okmsg"></span>
+</div>
+<div class="recap"><textarea id="recap" readonly placeholder="Le récap apparaîtra ici après « Générer le récap »."></textarea></div>
+
+<div class="foot">ÉquiSavoir — No Sage's Editor · grille de relecture Galops 1–7 · récap à renvoyer à contact@no-sages-editor.com</div>
+
+<script>
+var KEY='equisavoir_relecture_v1';
+var VERD=[['v1','✅ conforme'],['v2','⚠️ à corriger'],['v3','❌ bloquant']];
+var CRIT=[['c1','🔴 bloquant'],['c2','🟠 à corriger'],['c3','🟢 suggestion']];
+var TRANS=[['terminologie','Terminologie / orthographe équestre'],['schemas','Schémas / illustrations lisibles et corrects'],['ton','Ton & neutralité (réviser ≠ passer le Galop)']];
+
+// --- build Galops ---
+var gc=document.getElementById('galops');
+for(var i=1;i<=7;i++){
+  var opts=VERD.map(function(o){return '<label class="opt '+o[0]+'"><input type="radio" name="verdict'+i+'" value="'+o[1]+'" onchange="selOpt(this)">'+o[1]+'</label>';}).join('');
+  gc.insertAdjacentHTML('beforeend',
+    '<div class="gal"><div class="gh"><span class="gn">Galop '+i+'</span><div class="opts">'+opts+'</div></div>'+
+    '<input type="text" class="note" id="note'+i+'" placeholder="Note (optionnel) — ce qui coince en une ligne"></div>');
+}
+// --- build Transversal ---
+var tc=document.getElementById('transv');
+TRANS.forEach(function(t){
+  var opts='<label class="opt v1"><input type="radio" name="tr_'+t[0]+'" value="conforme" onchange="selOpt(this)">conforme</label>'+
+           '<label class="opt v2"><input type="radio" name="tr_'+t[0]+'" value="à revoir" onchange="selOpt(this)">à revoir</label>';
+  tc.insertAdjacentHTML('beforeend',
+    '<div class="gal"><div class="gh"><span class="gn" style="min-width:auto">'+t[1]+'</span><div class="opts">'+opts+'</div></div>'+
+    '<input type="text" class="note" id="tr_note_'+t[0]+'" placeholder="Précision (optionnel)"></div>');
+});
+
+function selOpt(inp){
+  var name=inp.name;
+  document.querySelectorAll('input[name="'+name+'"]').forEach(function(r){r.closest('.opt').classList.toggle('sel',r.checked);});
+  save();
+}
+
+// --- remarks ---
+var rc=document.getElementById('remarks');
+function addRemark(data){
+  var galOpts='<option value="">— Galop —</option>';
+  for(var i=1;i<=7;i++) galOpts+='<option>Galop '+i+'</option>';
+  galOpts+='<option>Transversal</option>';
+  var id='r'+Date.now()+Math.floor(Math.random()*1000);
+  var crit=CRIT.map(function(o){return '<label class="opt '+o[0]+'"><input type="radio" name="crit_'+id+'" value="'+o[1]+'" onchange="selOpt(this)">'+o[1]+'</label>';}).join('');
+  rc.insertAdjacentHTML('beforeend',
+   '<div class="rem" data-id="'+id+'"><button class="del" onclick="this.parentNode.remove();save()" title="Supprimer">×</button>'+
+   '<div class="top"><select class="gal-sel" onchange="save()">'+galOpts+'</select><div class="crit">'+crit+'</div>'+
+   '<input type="text" class="ou" placeholder="Où : écran / section" oninput="save()"></div>'+
+   '<textarea class="corr" placeholder="Ce qui ne va pas + la correction proposée" oninput="save()"></textarea></div>');
+  if(data){
+    var el=rc.lastElementChild;
+    el.querySelector('.gal-sel').value=data.gal||'';
+    el.querySelector('.ou').value=data.ou||'';
+    el.querySelector('.corr').value=data.corr||'';
+    if(data.crit){var r=[].slice.call(el.querySelectorAll('input[type=radio]')).find(function(x){return x.value===data.crit;});if(r){r.checked=true;selOpt(r);}}
+  }
+}
+
+// --- state ---
+function collect(){
+  var s={nom:val('nom'),date:val('date'),galops:[],trans:[],remarks:[]};
+  for(var i=1;i<=7;i++){s.galops.push({v:radio('verdict'+i),note:val('note'+i)});}
+  TRANS.forEach(function(t){s.trans.push({k:t[1],v:radio('tr_'+t[0]),note:val('tr_note_'+t[0])});});
+  document.querySelectorAll('.rem').forEach(function(el){
+    s.remarks.push({gal:el.querySelector('.gal-sel').value,crit:radioEl(el),ou:el.querySelector('.ou').value,corr:el.querySelector('.corr').value});
+  });
+  return s;
+}
+function val(id){var e=document.getElementById(id);return e?e.value:'';}
+function radio(name){var r=document.querySelector('input[name="'+name+'"]:checked');return r?r.value:'';}
+function radioEl(el){var r=el.querySelector('input[type=radio]:checked');return r?r.value:'';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(collect()));}catch(e){}}
+function restore(){
+  var s;try{s=JSON.parse(localStorage.getItem(KEY)||'null');}catch(e){}if(!s)return;
+  if(s.nom)setV('nom',s.nom);
+  (s.galops||[]).forEach(function(g,i){var n=i+1;if(g.v)setRadio('verdict'+n,g.v);setV('note'+n,g.note);});
+  (s.trans||[]).forEach(function(t,i){var k=TRANS[i][0];if(t.v)setRadio('tr_'+k,t.v);setV('tr_note_'+k,t.note);});
+  (s.remarks||[]).forEach(function(r){addRemark(r);});
+}
+function setV(id,v){var e=document.getElementById(id);if(e&&v!=null)e.value=v;}
+function setRadio(name,v){var r=[].slice.call(document.querySelectorAll('input[name="'+name+'"]')).find(function(x){return x.value===v;});if(r){r.checked=true;selOpt(r);}}
+
+['nom','date'].forEach(function(id){document.getElementById(id).addEventListener('input',save);});
+document.querySelectorAll('.note').forEach(function(e){e.addEventListener('input',save);});
+
+// --- generate recap ---
+function generate(){
+  var s=collect();var L=[];
+  L.push('RELECTURE ÉquiSavoir — Galops 1 à 7');
+  L.push('Relectrice : '+(s.nom||'—')+'   Date : '+(s.date||'—'));
+  L.push('');
+  L.push('VERDICT PAR GALOP');
+  s.galops.forEach(function(g,i){
+    L.push('  Galop '+(i+1)+' : '+(g.v||'(non renseigné)')+(g.note?('   — '+g.note):''));
+  });
+  var rem=s.remarks.filter(function(r){return r.gal||r.ou||r.corr||r.crit;});
+  L.push('');L.push('REMARQUES DÉTAILLÉES ('+rem.length+')');
+  if(!rem.length){L.push('  (aucune)');}
+  else{
+    var order={'🔴 bloquant':0,'🟠 à corriger':1,'🟢 suggestion':2};
+    rem.sort(function(a,b){return (order[a.crit]==null?3:order[a.crit])-(order[b.crit]==null?3:order[b.crit]);});
+    rem.forEach(function(r){
+      L.push('  '+(r.crit||'•')+'  ['+(r.gal||'?')+(r.ou?(' · '+r.ou):'')+']');
+      if(r.corr)L.push('      '+r.corr.replace(/\n/g,'\n      '));
+    });
+  }
+  L.push('');L.push('TRANSVERSAL');
+  s.trans.forEach(function(t){L.push('  '+t.k+' : '+(t.v||'(non renseigné)')+(t.note?('   — '+t.note):''));});
+  L.push('');L.push('— fin —');
+  document.getElementById('recap').value=L.join('\n');
+  document.getElementById('okmsg').textContent='Récap généré. Clique « Copier » puis colle-le dans ta réponse à Nicolas.';
+}
+function copyRecap(){
+  var t=document.getElementById('recap');if(!t.value){generate();}
+  t.select();t.setSelectionRange(0,99999);
+  var done=function(){document.getElementById('okmsg').textContent='Copié ✓ — colle-le dans un e-mail à contact@no-sages-editor.com';};
+  try{navigator.clipboard.writeText(t.value).then(done,function(){document.execCommand('copy');done();});}
+  catch(e){document.execCommand('copy');done();}
+}
+function downloadRecap(){
+  var t=document.getElementById('recap');if(!t.value){generate();}
+  var nom=(val('nom')||'relecture').replace(/[^a-zA-Z0-9]+/g,'-');
+  var blob=new Blob([t.value],{type:'text/plain;charset=utf-8'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='EquiSavoir-relecture-'+nom+'.txt';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+  document.getElementById('okmsg').textContent='Récap téléchargé ✓ — tu peux me l\'envoyer en pièce jointe (contact@no-sages-editor.com).';
+}
+function emailRecap(){
+  var t=document.getElementById('recap');if(!t.value){generate();}
+  var subj=encodeURIComponent('Relecture ÉquiSavoir — '+(val('nom')||''));
+  var body=encodeURIComponent(t.value);
+  document.getElementById('okmsg').textContent='Ta messagerie s\'ouvre… si rien ne s\'ouvre, clique « ⬇ Télécharger » et joins le fichier.';
+  window.location.href='mailto:contact@no-sages-editor.com?subject='+subj+'&body='+body;
+}
+
+// init
+document.getElementById('date').value=new Date().toLocaleDateString('fr-FR');
+restore();
+</script>
+</div></body></html>
