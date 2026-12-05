@@ -1,0 +1,22 @@
+{
+  "name": "ÉquiSavoir — Galops 1 à 7",
+  "short_name": "ÉquiSavoir",
+  "description": "Préparer les Galops 1 à 7 : cours, entraînement, révision espacée, examens blancs. Fonctionne hors connexion.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "./equisavoir-public.html",
+  "scope": "./",
+  "id": "/equisavoir-public.html",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#EFF2ED",
+  "theme_color": "#1C5A48",
+  "categories": ["education"],
+  "icons": [
+    { "src": "equisavoir-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "equisavoir-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "equisavoir-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "equisavoir-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

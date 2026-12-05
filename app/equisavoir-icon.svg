@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="ÉquiSavoir">
+  <rect width="512" height="512" rx="96" fill="#1C5A48"/>
+  <!-- Fer à cheval stylisé (ouvert vers le bas) -->
+  <path d="M256 104
+           C 182 104 150 168 150 244
+           C 150 320 176 356 176 400
+           L 214 400
+           C 214 356 190 322 190 244
+           C 190 190 214 148 256 148
+           C 298 148 322 190 322 244
+           C 322 322 298 356 298 400
+           L 336 400
+           C 336 356 362 320 362 244
+           C 362 168 330 104 256 104 Z"
+        fill="#FBFCFA"/>
+  <circle cx="200" cy="186" r="11" fill="#1C5A48"/>
+  <circle cx="312" cy="186" r="11" fill="#1C5A48"/>
+  <circle cx="190" cy="300" r="10" fill="#1C5A48"/>
+  <circle cx="322" cy="300" r="10" fill="#1C5A48"/>
+</svg>
