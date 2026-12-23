@@ -5,6 +5,37 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ÉquiSavoir — préparez vos Galops® 1 à 7, sans pression</title>
 <meta name="description" content="ÉquiSavoir : l'application qui prépare aux Galops® 1 à 7 de la FFE. 1490 questions, 42 leçons illustrées, 133 fiches gestes, préparation à l'oral. Fonctionne hors-ligne, données privées. Outil indépendant, non affilié à la FFE.">
+<!-- SEO / social (S248, CC-16) : VITRINE UNIQUEMENT — ne jamais referencer l'app (reviewer-only) -->
+<link rel="canonical" href="https://equisavoir-site.no-sages-editor.com/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="ÉquiSavoir">
+<meta property="og:url" content="https://equisavoir-site.no-sages-editor.com/">
+<meta property="og:title" content="ÉquiSavoir — préparez vos Galops® 1 à 7, sans pression">
+<meta property="og:description" content="L'application qui prépare aux Galops® 1 à 7 de la FFE : 1490 questions, 42 leçons illustrées, préparation à l'oral. Fonctionne hors-ligne, données privées. Outil indépendant, non affilié à la FFE.">
+<meta property="og:image" content="https://equisavoir-site.no-sages-editor.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ÉquiSavoir — préparer les Galops 1 à 7, hors-ligne et privé">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ÉquiSavoir — préparez vos Galops® 1 à 7">
+<meta name="twitter:description" content="Préparez vos Galops® 1 à 7 : cours, gestes, oral, entraînement. Fonctionne hors-ligne, données privées. Outil indépendant, non affilié à la FFE.">
+<meta name="twitter:image" content="https://equisavoir-site.no-sages-editor.com/og-image.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ÉquiSavoir",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Web, PWA",
+  "inLanguage": "fr",
+  "url": "https://equisavoir-site.no-sages-editor.com/",
+  "image": "https://equisavoir-site.no-sages-editor.com/og-image.png",
+  "description": "Application de préparation aux Galops 1 à 7 de la FFE : cours illustrés, entraînement, révision espacée, examens blancs, préparation à l'oral. Fonctionne hors-ligne, données privées. Outil indépendant, non affilié à la FFE ; « Galop » est une marque de la FFE, citée pour décrire le programme préparé.",
+  "publisher": { "@type": "Organization", "name": "No Sage's Editor" }
+}
+</script>
 <meta name="theme-color" content="#07140D">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
@@ -37,7 +68,16 @@
   .navlinks{display:flex;gap:20px;align-items:center}
   .navlinks a{color:var(--muted);font-size:14px}
   .navlinks a:hover{color:#fff}
-  @media(max-width:860px){.navlinks a:not(.cta){display:none}}
+  .navtoggle{display:none;background:none;border:1px solid var(--line);border-radius:9px;padding:8px 9px;cursor:pointer}
+  .navtoggle span{display:block;width:20px;height:2px;background:var(--text);margin:3px 0;border-radius:2px}
+  @media(max-width:860px){
+    .navtoggle{display:inline-flex;flex-direction:column}
+    .navlinks{position:absolute;top:64px;left:0;right:0;z-index:60;flex-direction:column;align-items:stretch;gap:0;
+      background:rgba(7,20,13,.97);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);padding:6px 24px 16px;display:none}
+    .navlinks.open{display:flex}
+    .navlinks a:not(.cta){display:block;padding:13px 2px;border-top:1px solid var(--line);font-size:15px;color:var(--text)}
+    .navlinks a.cta{margin-top:12px;text-align:center}
+  }
   .cta{background:var(--grad);color:#042; color:#06251a;font-weight:700;padding:10px 17px;border-radius:10px;font-size:14px}
 
   .fx{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
@@ -52,7 +92,8 @@
     background-size:46px 46px;mask-image:radial-gradient(70% 60% at 50% 25%,#000,transparent 80%)}
 
   .hero{position:relative;overflow:hidden;padding:76px 0 56px}
-  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--green2);margin-bottom:16px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--green2);margin-bottom:16px;overflow-wrap:anywhere}
+  @media(max-width:360px){.eyebrow{letter-spacing:1.5px;font-size:11px}}
   .hero h1{font-size:clamp(34px,5.4vw,60px);max-width:15ch}
   .hero h1 em{font-style:normal;background:linear-gradient(120deg,var(--green2),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
   .lede{margin:22px 0 8px;font-size:19px;color:var(--muted);max-width:54ch}
@@ -103,7 +144,7 @@
   .serieux li::before{content:"✓";position:absolute;left:0;color:var(--green2);font-weight:700}
   .serieux li b{color:var(--text)}
 
-  .final{position:relative;overflow:hidden;border-radius:24px;padding:60px 36px;text-align:center;
+  .final{position:relative;overflow:hidden;border-radius:24px;padding:clamp(32px,6vw,60px) clamp(18px,5vw,36px);text-align:center;
     background:linear-gradient(120deg,var(--green),var(--green2),var(--amber),var(--green));background-size:300% 300%;animation:grad 14s ease infinite}
   @keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
   .final h2{color:#06251a;font-size:clamp(25px,3.6vw,36px);margin-bottom:12px}
@@ -122,7 +163,8 @@
 
 <header><nav class="wrap">
   <div class="brand"><span>ÉquiSavoir</span></div>
-  <div class="navlinks">
+  <button class="navtoggle" aria-label="Ouvrir le menu" aria-controls="navlinks" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="navlinks" id="navlinks">
     <a href="#publics">Pour qui</a>
     <a href="#dedans">Ce qu'il y a dedans</a>
     <a href="#principes">Principes</a>
@@ -250,6 +292,11 @@
   document.getElementById('yr').textContent=new Date().getFullYear();
   const io=new IntersectionObserver((es)=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}})},{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  var nt=document.querySelector('.navtoggle'), nl=document.getElementById('navlinks');
+  if(nt&&nl){
+    nt.addEventListener('click',function(){var o=nl.classList.toggle('open');nt.setAttribute('aria-expanded',o);nt.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
+    nl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nl.classList.remove('open');nt.setAttribute('aria-expanded','false');nt.setAttribute('aria-label','Ouvrir le menu');});});
+  }
 </script>
 <script>
   /* PWA — enregistrement du service worker (M-ESV-R8, CC-15 S179) */
